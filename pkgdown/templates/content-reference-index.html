@@ -1,0 +1,54 @@
+<div class="rsa-page-header">
+  <h1>{{{pagetitle}}}</h1>
+  <p class="rsa-page-lede">Every function in the package, grouped by task. Use the filters to narrow the list.</p>
+</div>
+
+<div class="rsa-ref-chips" role="group" aria-label="Filter reference by category">
+  <button type="button" class="rsa-chip is-active" data-rsa-ref-filter="all">All</button>
+  {{#rows}}{{#title}}<button type="button" class="rsa-chip" data-rsa-ref-filter="{{slug}}">{{.}}</button>{{/title}}{{/rows}}
+</div>
+
+<div class="rsa-ref-grid">
+{{#rows}}
+  {{#title}}<h2 class="rsa-ref-heading" id="{{slug}}" data-rsa-ref-section="{{slug}}">{{.}}</h2>{{/title}}
+  {{#subtitle}}<h3 class="rsa-ref-subheading" data-rsa-ref-section="{{slug}}">{{.}}</h3>{{/subtitle}}
+  {{#desc}}<div class="rsa-ref-desc" data-rsa-ref-section="{{slug}}">{{{desc}}}</div>{{/desc}}
+  {{#topics}}
+  <article class="rsa-ref-card">
+    <div class="rsa-ref-card-head">
+      {{#aliases}}<code class="rsa-ref-name"><a href="{{path}}">{{.}}</a></code> {{/aliases}}
+      {{#lifecycle}}<span class="rsa-lifecycle">{{.}}</span>{{/lifecycle}}
+    </div>
+    <p class="rsa-ref-card-title">{{{title}}}</p>
+    <div class="rsa-ref-card-foot"><a href="{{path}}">Documentation <span aria-hidden="true">→</span></a></div>
+  </article>
+  {{/topics}}
+{{/rows}}
+</div>
+
+<aside class="rsa-ref-sidebar">
+  <div class="rsa-ref-note">
+    <strong>Looking for a guide?</strong>
+    <p>Articles walk through complete analyses with code and output.</p>
+    <a href="{{#site}}{{root}}{{/site}}articles/index.html">Browse articles <span aria-hidden="true">→</span></a>
+  </div>
+<section class="rsa-course-footer rsa-course-side rsa-codecard" aria-label="Free course: Data Wrangling with dplyr">
+<h2 class="rsa-big anchorjs-ignore">Write the code.<br>See the result.</h2>
+<p class="rsa-promise">A free interactive course with business data, in your browser.</p>
+<div class="rsa-editor" role="img" aria-label="R code in a lesson editor and the output it prints: UPI 4967, Credit Card 2487, Debit Card 1282">
+<div class="rsa-etab"><span class="rsa-efile">orders.R</span><span class="rsa-run">&#9654; Run</span></div>
+<pre class="rsa-code" aria-hidden="true"><span class="t-f">library</span>(dplyr)
+<span class="t-f">read.csv</span>(<span class="t-s">"orders.csv"</span>) <span class="t-o">|&gt;</span>
+  <span class="t-f">count</span>(payment_method) <span class="t-o">|&gt;</span>
+  <span class="t-f">slice_max</span>(n, n = <span class="t-n">3</span>)</pre>
+<div class="rsa-out" aria-hidden="true" style="--lab:8em"><span class="rsa-outlabel">Output</span>
+<pre class="rsa-outpre">  payment_method    n
+1            UPI 4967
+2    Credit Card 2487
+3     Debit Card 1282</pre>
+</div>
+</div>
+<a class="rsa-offer" href="https://app.rsquaredacademy.com/dplyr/why-wrangle?utm_source=olsrr&amp;utm_medium=footer&amp;utm_campaign=own-sites"><span class="rsa-offer-text">Free course<br><b>Data Wrangling with dplyr</b></span><span class="rsa-offer-cta">Start free →</span></a>
+<p class="rsa-second">Your data sits in a database? <a href="https://app.rsquaredacademy.com/intro-sql/why-sql?utm_source=olsrr&amp;utm_medium=footer&amp;utm_campaign=own-sites">Intro to SQL</a> is free too.</p>
+</section>
+</aside>

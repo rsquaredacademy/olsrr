@@ -1,0 +1,80 @@
+{{^as_is}}$for(header-includes)$
+$header-includes$
+$endfor${{/as_is}}
+
+<div class="row rsa-article-grid">
+  <main id="main" class="col-md-9 rsa-article-main">
+    <div class="page-header rsa-page-header">
+      {{#logo}}<img src="{{logo.src}}" class="logo" alt="" >{{/logo}}
+      <h1>{{{pagetitle}}}</h1>
+      $if(subtitle)$
+      <p class="rsa-article-subtitle">$subtitle$</p>
+      $endif$
+      $for(author)$
+      $if(author.name)$
+      <p class="rsa-article-author">$author.name$</p>
+      $endif$
+      $endfor$
+
+      $if(date)$
+      <p class="rsa-article-date">$date$</p>
+      $endif$
+
+      {{#source}}<small class="dont-index">{{{.}}}</small>{{/source}}
+      <div class="d-none name"><code>{{filename}}</code></div>
+    </div>
+
+    $for(include-before)$
+    $include-before$
+    $endfor$
+
+    $if(abstract)$
+    <div class="abstract">
+      <p class="abstract">{{#translate}}{{abstract}}{{/translate}}</p>
+      $abstract$
+    </div>
+    $endif$
+
+$body$
+
+    {{#yaml}}{{#practise}}{{#articles}}
+    <div class="rsa-practise" data-rsa-practise data-file="{{file}}" hidden>
+      <span class="rsa-practise-kicker">Practise this</span>
+      <h2 class="rsa-practise-title">Learn {{topic}} hands-on</h2>
+      <p class="rsa-practise-desc">Try the ideas from this article in a free interactive course that runs in your browser. Guided exercises, instant feedback, no install.</p>
+      <a class="rsa-practise-link" href="{{url}}?utm_source=pkgdown&amp;utm_medium=article_box&amp;utm_campaign={{#package}}{{name}}{{/package}}" target="_blank" rel="noopener">Launch interactive exercises <span aria-hidden="true">→</span></a>
+    </div>
+    {{/articles}}{{/practise}}{{/yaml}}
+  </main>
+
+  {{#toc}}
+  <aside class="col-md-3 rsa-article-toc">
+    <nav id="toc" aria-label="{{#translate}}{{toc}}{{/translate}}">
+      <h2>{{#translate}}{{on_this_page}}{{/translate}}</h2>
+    </nav>
+  <section class="rsa-course-footer rsa-course-side rsa-codecard" aria-label="Free course: Data Wrangling with dplyr">
+<h2 class="rsa-big anchorjs-ignore">Write the code.<br>See the result.</h2>
+<p class="rsa-promise">A free interactive course with business data, in your browser.</p>
+<div class="rsa-editor" role="img" aria-label="R code in a lesson editor and the output it prints: UPI 4967, Credit Card 2487, Debit Card 1282">
+<div class="rsa-etab"><span class="rsa-efile">orders.R</span><span class="rsa-run">&#9654; Run</span></div>
+<pre class="rsa-code" aria-hidden="true"><span class="t-f">library</span>(dplyr)
+<span class="t-f">read.csv</span>(<span class="t-s">"orders.csv"</span>) <span class="t-o">|&gt;</span>
+  <span class="t-f">count</span>(payment_method) <span class="t-o">|&gt;</span>
+  <span class="t-f">slice_max</span>(n, n = <span class="t-n">3</span>)</pre>
+<div class="rsa-out" aria-hidden="true" style="--lab:8em"><span class="rsa-outlabel">Output</span>
+<pre class="rsa-outpre">  payment_method    n
+1            UPI 4967
+2    Credit Card 2487
+3     Debit Card 1282</pre>
+</div>
+</div>
+<a class="rsa-offer" href="https://app.rsquaredacademy.com/dplyr/why-wrangle?utm_source=olsrr&amp;utm_medium=footer&amp;utm_campaign=own-sites"><span class="rsa-offer-text">Free course<br><b>Data Wrangling with dplyr</b></span><span class="rsa-offer-cta">Start free →</span></a>
+<p class="rsa-second">Your data sits in a database? <a href="https://app.rsquaredacademy.com/intro-sql/why-sql?utm_source=olsrr&amp;utm_medium=footer&amp;utm_campaign=own-sites">Intro to SQL</a> is free too.</p>
+</section>
+</aside>
+  {{/toc}}
+</div>
+
+$for(include-after)$
+$include-after$
+$endfor$
