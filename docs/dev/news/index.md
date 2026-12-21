@@ -2,6 +2,9 @@
 
 ## olsrr (development version)
 
+- The README has a new quick example on wholesale customer data, with
+  real output and plots.
+
 - New business datasets: wholesale customer spending is used in the
   vignettes ([@aravindhebbali](https://github.com/aravindhebbali),
   pkg-olsrr-bizdata-vign).

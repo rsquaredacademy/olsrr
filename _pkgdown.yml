@@ -8,6 +8,8 @@ template:
   params:
     site_url: https://olsrr.rsquaredacademy.com
     hero_description: Tools for building ordinary least squares regression models.
+    course_topic: false
+    course_url: false
     dev_repo: rsquaredacademy/olsrr
 
 authors:
@@ -48,6 +50,8 @@ navbar:
       href: https://www.rsquaredacademy.com
     - icon: fa-github
       href: https://github.com/rsquaredacademy/olsrr
+    - text: 'Courses'
+      href: https://www.rsquaredacademy.com/courses/?utm_source=olsrr&utm_medium=nav&utm_campaign=own-sites
 
 home:
   links:
